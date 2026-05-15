@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Annotation Editor</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">🎙️ Voice Annotation Editor</p>
+          <h1>带注音、停顿和文本转语音的文章编辑器</h1>
+          <p class="hero-copy">输入长文章后，编辑器会显示逐字注音；你可以添加自定义读音和停顿标记，再用浏览器语音合成为整段内容配音。</p>
+        </div>
+        <div class="hero-card">
+          <span>语音状态</span>
+          <strong id="speech-state">待机</strong>
+          <small id="active-segment">准备朗读</small>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="panel editor-panel">
+          <div class="panel-title">
+            <span class="title-icon">📖</span>
+            <div>
+              <h2>文章内容</h2>
+              <p>支持大段文本，也支持插入 [pause:500] 这样的停顿标记。</p>
+            </div>
+          </div>
+          <textarea id="article-text"></textarea>
+          <div class="toolbar">
+            <label>停顿毫秒<input id="pause-ms" type="number" min="100" max="5000" step="100" value="500" /></label>
+            <button class="secondary" id="insert-pause">⏸️ 插入停顿</button>
+            <button id="speak-text">▶️ 转换成声音</button>
+            <button class="danger" id="stop-speaking" disabled>■ 停止</button>
+          </div>
+        </article>
+
+        <aside class="panel controls-panel">
+          <div class="panel-title">
+            <span class="title-icon">✨</span>
+            <div>
+              <h2>读音与语速</h2>
+              <p>为多音字或生僻字添加注音。</p>
+            </div>
+          </div>
+          <div class="sliders">
+            <label>语速 <input id="voice-rate" type="range" min="0.5" max="1.5" step="0.05" value="0.95" /> <b id="rate-value">0.95</b></label>
+            <label>音高 <input id="voice-pitch" type="range" min="0.6" max="1.6" step="0.05" value="1" /> <b id="pitch-value">1</b></label>
+          </div>
+          <div class="annotation-list" id="annotation-list"></div>
+          <button class="secondary full" id="add-annotation">＋ 添加注音</button>
+        </aside>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-title">
+          <span class="title-icon">🔤</span>
+          <div>
+            <h2>注音预览</h2>
+            <p>汉字会以 ruby 形式显示拼音，标点会自动对应短暂停顿。</p>
+          </div>
+        </div>
+        <div class="ruby-preview" id="ruby-preview"></div>
+        <div class="segment-summary" id="segment-summary"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
